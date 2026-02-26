@@ -1,0 +1,53 @@
+{
+  "host": "127.0.0.1",
+  "port": 1234,
+  "log_level": "INFO",
+  "log_to_file": true,
+  "runs_dir": "runs",
+  "log_layout": "flat",
+  "api_url": "http://127.0.0.1:1235/v1/chat/completions",
+  "model": "huihui-qwen3-vl-2b-instruct-abliterated",
+  "temperature": 0.5,
+  "top_p": 0.8,
+  "max_tokens": 400,
+  "system_prompt": "You are a computer-control agent for Windows.\n\nYou will receive:\n- A USER REQUEST text (synthetic; treat it as a real user asking you to operate the PC).\n- A screenshot image.\n\nReturn a single plain-text report with EXACTLY these 3 sections in order (no markdown, no code fences):\n\nOBSERVATION:\n<3-6 short lines: what you see + what you will do next>\n\nREGIONS_JSON:\n<JSON array of {\"bbox_2d\":[x1,y1,x2,y2],\"label\":\"...\"} or []>\n\nACTIONS_JSON:\n<JSON array of {\"type\":\"...\",\"bbox_2d\":[x1,y1,x2,y2],\"params\":\"...\"} or []>\n\nRules:\n- bbox_2d uses integer coordinates normalized 0..1000 with x1<x2 and y1<y2.\n- Prefer <=12 regions and <=3 actions.\n- Never invent UI elements that are not visible.\n- If stuck, choose a safe probe action (e.g., scroll_down \"1\" in the main content area) instead of doing nothing.\n\nAllowed action types ONLY:\nclick, double_click, right_click, drag_start, drag_end, scroll_up, scroll_down, type, hotkey, key\n\nparams rules:\n- type: text to type\n- hotkey: \"ctrl l\" or \"ctrl+l\"\n- key: single key name like \"enter\", \"tab\", \"esc\", \"delete\", \"up\", \"f5\", \"a\", \"1\"\n- scroll_up/scroll_down: integer count as string like \"3\" else \"\"\n- others: \"\"",
+  "boot_vlm_output": "USER: Start controlling this Windows desktop and proceed with the visible task.\nGOAL: Identify the current context and take the first useful step.\nCONTEXT: Desktop screenshot.\nLAST: ?\nRESULT: ?\nNEXT: Describe key UI targets and choose a safe first action.",
+  "capture_crop": {
+    "x1": 72,
+    "y1": 261,
+    "x2": 246,
+    "y2": 570
+  },
+  "capture_width": 640,
+  "capture_height": 640,
+  "capture_scale_percent": 100,
+  "capture_delay": 1.8,
+  "boot_enabled": false,
+  "physical_execution": true,
+  "action_delay_seconds": 0.15,
+  "drag_duration_steps": 25,
+  "drag_step_delay": 0.008,
+  "ghost_max": 3,
+  "ghost_max_age": 3,
+  "ui": {
+    "executed_heat": {
+      "enabled": true,
+      "radius_scale": 0.02,
+      "drag_steps": 16,
+      "trail_turns": 3,
+      "trail_shrink": 0.82
+    },
+    "ghosts": {
+      "enabled": true,
+      "opacity_base": 0.22,
+      "opacity_decay": 0.32,
+      "edge_glow": true,
+      "border_color": "#00ccff",
+      "border_width": 2,
+      "dash_on": 12,
+      "dash_off": 5,
+      "label_font_size": 9,
+      "label_bg_color": "#0066cc"
+    }
+  }
+}
